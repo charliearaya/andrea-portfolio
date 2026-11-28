@@ -8,7 +8,6 @@ type EditorialProjectCardProps = {
   title: string;
   headline: string;
   category?: string;
-  description?: string;
   image?: string;
   period?: string;
   priority?: boolean;
@@ -20,7 +19,6 @@ export function EditorialProjectCard({
   title,
   headline,
   category,
-  description,
   image,
   period,
   priority = false,
@@ -40,24 +38,12 @@ export function EditorialProjectCard({
             />
           </div>
         )}
-        {description ? (
-          <div className={styles.details}>
-            <div className={styles.meta}>
-              <span>{title}{period ? ` · ${period}` : ""}</span>
-            </div>
-            <h2>{headline}</h2>
-            <p className={styles.description}>{description}</p>
-          </div>
-        ) : (
-          <>
-            <div className={styles.meta}>
-              <span>{title}{period ? ` · ${period}` : ""}</span>
-              {showArrow && <HiArrowUpRight aria-hidden="true" />}
-            </div>
-            <h2>{headline}</h2>
-            {category && <p>{category}</p>}
-          </>
-        )}
+        <div className={styles.meta}>
+          <span>{title}{period ? ` · ${period}` : ""}</span>
+          {showArrow && <HiArrowUpRight aria-hidden="true" />}
+        </div>
+        <h2>{headline}</h2>
+        {category && <p>{category}</p>}
       </Link>
     </article>
   );
