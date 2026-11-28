@@ -40,24 +40,14 @@ export function EditorialProjectCard({
             />
           </div>
         )}
+        <div className={styles.meta}>
+          <span>{title}{period ? ` · ${period}` : ""}</span>
+          {showArrow && <HiArrowUpRight aria-hidden="true" />}
+        </div>
+        <h2>{headline}</h2>
         {description ? (
-          <div className={styles.details}>
-            <div className={styles.meta}>
-              <span>{title}{period ? ` · ${period}` : ""}</span>
-            </div>
-            <h2>{headline}</h2>
-            <p className={styles.description}>{description}</p>
-          </div>
-        ) : (
-          <>
-            <div className={styles.meta}>
-              <span>{title}{period ? ` · ${period}` : ""}</span>
-              {showArrow && <HiArrowUpRight aria-hidden="true" />}
-            </div>
-            <h2>{headline}</h2>
-            {category && <p>{category}</p>}
-          </>
-        )}
+          <p className={styles.description}>{description}</p>
+        ) : category && <p>{category}</p>}
       </Link>
     </article>
   );
