@@ -92,3 +92,39 @@ a.link:visited {
     max-width: 480px;
   }
 }
+
+/* Project overview: align the description with the headline on the shared 5/7 grid. */
+.details {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  column-gap: 2rem;
+  row-gap: .5rem;
+  margin-top: 1rem;
+  align-items: start;
+
+  .meta {
+    grid-column: 1 / -1;
+    margin-top: 0;
+  }
+
+  a.link & h2 {
+    grid-column: 1;
+    margin: 0;
+    text-wrap: initial;
+  }
+
+  a.link & p.description {
+    grid-column: 2;
+    font-size: 1rem;
+    line-height: 1.6;
+    max-width: 65ch;
+  }
+
+  @media (max-width: 720px) {
+    grid-template-columns: minmax(0, 1fr);
+
+    a.link & p.description {
+      grid-column: 1;
+    }
+  }
+}
