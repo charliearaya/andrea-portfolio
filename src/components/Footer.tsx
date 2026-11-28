@@ -35,12 +35,6 @@ export const Footer = () => {
         )}
         <div className={styles.bottom}>
           <span>© {currentYear} {person.name}</span>
-          <span className={styles.attribution}>
-            Adapted from{" "}
-            <a href="https://once-ui.com/products/magic-portfolio">Once UI</a>
-            {" · "}
-            <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>
-          </span>
           <span>Stockholm, Sweden</span>
           {display.themeSwitcher && <ThemeToggle />}
         </div>

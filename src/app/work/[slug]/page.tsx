@@ -145,7 +145,7 @@ export default async function Project({
       <div className={styles.next}>
         <Column fillWidth gap="40" horizontal="center">
           <Heading as="h2" variant="heading-strong-xl">Next projects</Heading>
-          <Projects current={post.slug} nextOnly editorial />
+          <Projects current={post.slug} />
         </Column>
       </div>
       <ScrollToHash />

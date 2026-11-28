@@ -22,26 +22,15 @@ import {
 
 import {
   Heading,
-  Text,
   InlineCode,
   CodeBlock,
   MediaProps,
-  Accordion,
-  AccordionGroup,
-  Table,
-  Feedback,
-  Button,
-  Card,
   Grid,
   Row,
   Column,
-  Icon,
   Media,
   SmartLink,
-  List,
-  ListItem,
   Line,
-  Badge,
 } from "@once-ui-system/core";
 
 type CustomLinkProps = React.AnchorHTMLAttributes<HTMLAnchorElement> & {
@@ -210,26 +199,10 @@ const components = {
   ul: UnorderedList as any,
   li: createListItem as any,
   hr: createHR as any,
-  Heading,
-  Text,
-  CodeBlock,
-  InlineCode,
-  Accordion,
-  AccordionGroup,
-  Table,
-  Feedback,
-  Button,
-  Card,
   Grid,
-  Row,
   Column,
-  Icon,
   Media,
-  SmartLink,
   Carousel: CaseCarousel,
-  Badge,
-  List,
-  ListItem
 };
 
 type CustomMDXProps = MDXRemoteProps & {

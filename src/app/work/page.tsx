@@ -37,7 +37,7 @@ export default function Work() {
         </p>
       </header>
       <section className={styles.section} aria-label="Projects">
-        <Projects editorial />
+        <Projects />
       </section>
     </div>
   );

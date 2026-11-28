@@ -1,4 +1,4 @@
-import { About, Blog, Home, Newsletter, Person, Social, Work } from "@/types";
+import { About, Home, Person, Social, Work } from "@/types";
 import { Line, Row, Text } from "@once-ui-system/core";
 
 const person: Person = {
@@ -12,14 +12,7 @@ const person: Person = {
   languages: ["German · Native", "English · C1", "Swedish · B2"],
 };
 
-const newsletter: Newsletter = {
-  display: true,
-  title: <>Want to build something great together?</>,
-  description: <>I'm open to new opportunities and happy to connect!</>,
-};
-
 const social: Social = [
-  // Import new icons in /once-ui/icons.ts
   {
     name: "LinkedIn",
     icon: "linkedin",
@@ -248,23 +241,11 @@ const about: About = {
   },
 };
 
-const blog: Blog = {
-  path: "/blog",
-  label: "Blog",
-  title: "Writing about design and tech...",
-  description: `Read what ${person.name} has been up to recently`,
-  // Create new blog posts by adding a new .mdx file to app/blog/posts
-  // All posts will be listed on the /blog route
-};
-
 const projects: Work = {
   path: "/work",
   label: "Projects",
   title: `Projects`,
   description: `Design projects by ${person.name}`,
-  // Create new project pages by adding a new .mdx file to app/blog/posts
-  // All projects will be listed on the /home and /work routes
 };
 
-
-export { person, social, socialLinks, newsletter, home, about, blog, projects as work };
+export { person, social, socialLinks, home, about, projects as work };
