@@ -271,6 +271,13 @@
 }
 
 /* Plain gallery: preserve the grid without adding a frame around each artwork. */
+.gallery.plainGallery {
+  max-width: 992px;
+  margin-inline: auto;
+  align-items: center;
+  justify-items: center;
+}
+
 .gallery.plainGallery .figure {
   aspect-ratio: auto;
   display: block;
