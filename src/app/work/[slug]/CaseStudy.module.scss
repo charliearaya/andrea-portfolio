@@ -484,6 +484,11 @@
   width: 100%;
 }
 
+/* Align the challenge visual with the full height of its accompanying copy. */
+.page[data-project="exparang"] :global(.case-chapter:first-child .case-split-media) {
+  align-self: center;
+}
+
 @media (max-width: 720px) {
   .page :global(.case-split),
   .page :global(.case-split-reverse) {
