@@ -39,7 +39,7 @@ const covers: Record<string, Cover> = {
     background: "#eeddd5",
     inset: "0",
     fit: "cover",
-    position: "74% center",
+    position: "75% center",
     alt: "Youse mobile experience",
   },
   "/images/projects/exparang/cover_02.png": {

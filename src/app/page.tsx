@@ -21,7 +21,7 @@ const projectImages = [
   "/images/projects/sas/cover_01.png",
   "/images/projects/flow/entry.jpg",
   "/images/projects/exparang/cover_02.png",
-  "/images/projects/youse/cover_01.png",
+  "/images/projects/youse/cover_01_new.png",
   "/images/projects/sas/image_06.png",
   "/images/projects/float/cover_03.png",
   "/images/projects/sas/eurobonus.jpg",
