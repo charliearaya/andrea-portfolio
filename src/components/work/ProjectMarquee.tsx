@@ -67,7 +67,7 @@ const covers: Record<string, Cover> = {
     alt: "Float funding platform",
   },
   "/images/projects/sas/image_06.png": {
-    ratio: 1.68,
+    ratio: 1.52,
     background: "#e8edf3",
     inset: "5%",
     fit: "contain",
