@@ -6,7 +6,8 @@ import { HiChevronLeft, HiChevronRight, HiPause, HiPlay } from "react-icons/hi2"
 import { nextOffset, wrapOffset } from "./marqueeNavigation.mjs";
 import styles from "./ProjectMarquee.module.scss";
 
-type Cover = {
+export type ProjectMarqueeImage = {
+  src: string;
   ratio: number;
   background: string;
   inset: string;
@@ -16,8 +17,9 @@ type Cover = {
   treatment?: "travel" | "flow";
 };
 
-const covers: Record<string, Cover> = {
-  "/images/projects/sas/cover_01.png": {
+const projectImages: ProjectMarqueeImage[] = [
+  {
+    src: "/images/projects/sas/cover_01.png",
     ratio: 1.30,
     background: "#e9edf8",
     inset: "0",
@@ -25,7 +27,8 @@ const covers: Record<string, Cover> = {
     position: "center",
     alt: "SAS Blueprint design system",
   },
-  "/images/projects/flow/entry.jpg": {
+  {
+    src: "/images/projects/flow/completion.jpg",
     ratio: 0.75,
     background: "#e7edcc",
     inset: "0",
@@ -34,15 +37,8 @@ const covers: Record<string, Cover> = {
     alt: "Flow AI design assistant mobile interface",
     treatment: "flow",
   },
-  "/images/projects/youse/cover_01_new.png": {
-    ratio: 0.9,
-    background: "#eeddd5",
-    inset: "0",
-    fit: "cover",
-    position: "75% center",
-    alt: "Youse mobile experience",
-  },
-  "/images/projects/exparang/cover_02.png": {
+  {
+    src: "/images/projects/exparang/cover_02.png",
     ratio: 1.45,
     background: "#f0ece9",
     inset: "0",
@@ -50,23 +46,17 @@ const covers: Record<string, Cover> = {
     position: "center",
     alt: "Exparang desktop and mobile experience",
   },
-  "/images/projects/sas/eurobonus.jpg": {
-    ratio: 824 / 1102,
-    background: "#2034ce",
+  {
+    src: "/images/projects/youse/cover_01.png",
+    ratio: 0.9,
+    background: "#eeddd5",
     inset: "0",
     fit: "cover",
-    position: "center",
-    alt: "SAS EuroBonus checkout on mobile",
+    position: "75% center",
+    alt: "Youse mobile experience",
   },
-  "/images/projects/float/cover_03.png": {
-    ratio: 1.48,
-    background: "#e7dfee",
-    inset: "8%",
-    fit: "contain",
-    position: "center",
-    alt: "Float funding platform",
-  },
-  "/images/projects/sas/image_06.png": {
+  {
+    src: "/images/projects/sas/image_06.png",
     ratio: 1.52,
     background: "#e8edf3",
     inset: "5%",
@@ -75,7 +65,26 @@ const covers: Record<string, Cover> = {
     alt: "SAS Travel Extras experience",
     treatment: "travel",
   },
-  "/images/projects/mcm/cover_01.png": {
+  {
+    src: "/images/projects/float/cover_03.png",
+    ratio: 1.48,
+    background: "#e7dfee",
+    inset: "8%",
+    fit: "contain",
+    position: "center",
+    alt: "Float funding platform",
+  },
+  {
+    src: "/images/projects/sas/eurobonus.jpg",
+    ratio: 824 / 1102,
+    background: "#2034ce",
+    inset: "0",
+    fit: "cover",
+    position: "center",
+    alt: "SAS EuroBonus checkout on mobile",
+  },
+  {
+    src: "/images/projects/mcm/cover_01.png",
     ratio: 1.38,
     background: "#e7e5e0",
     inset: "0",
@@ -83,17 +92,9 @@ const covers: Record<string, Cover> = {
     position: "65% center",
     alt: "Monitor Capital Markets website",
   },
-  "/images/projects/sas/image_04.png": {
-    ratio: 1.05,
-    background: "#e0e3e8",
-    inset: "0",
-    fit: "cover",
-    position: "center",
-    alt: "SAS onboard entertainment",
-  },
-};
+];
 
-export function ProjectMarquee({ images }: { images: string[] }) {
+export function ProjectMarquee() {
   const [paused, setPaused] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
   const trackRef = useRef<HTMLDivElement>(null);
@@ -185,51 +186,47 @@ export function ProjectMarquee({ images }: { images: string[] }) {
               className={styles.sequence}
               aria-hidden={duplicate || undefined}
             >
-              {images.map((src) => {
-                const cover = covers[src];
-                return (
-                  <div
-                    className={styles.slide}
-                    key={src}
-                    style={{
-                      "--cover-ratio": cover?.ratio ?? 1.6,
-                      "--cover-background": cover?.background ?? "#efefef",
-                      "--cover-inset": cover?.inset ?? "0",
-                    } as CSSProperties}
-                  >
-                    {cover?.treatment === "flow" ||
-                    cover?.treatment === "travel" ? (
-                      <div className={`${styles.composition} ${styles[cover.treatment]}`}>
-                        <div className={styles.crop}>
-                          <Image
-                            src={cover.treatment === "flow" ? "/images/projects/flow/completion.jpg" : src}
-                            alt={duplicate ? "" : cover.alt}
-                            width={cover.treatment === "flow" ? 1536 : 980}
-                            height={cover.treatment === "flow" ? 960 : 551}
-                            quality={95}
-                            loading="eager"
-                          />
-                        </div>
+              {projectImages.map((cover) => (
+                <div
+                  className={styles.slide}
+                  key={cover.src}
+                  style={{
+                    "--cover-ratio": cover.ratio,
+                    "--cover-background": cover.background,
+                    "--cover-inset": cover.inset,
+                  } as CSSProperties}
+                >
+                  {cover.treatment ? (
+                    <div className={`${styles.composition} ${styles[cover.treatment]}`}>
+                      <div className={styles.crop}>
+                        <Image
+                          src={cover.src}
+                          alt={duplicate ? "" : cover.alt}
+                          width={cover.treatment === "flow" ? 1536 : 980}
+                          height={cover.treatment === "flow" ? 960 : 551}
+                          quality={95}
+                          loading="eager"
+                        />
                       </div>
-                    ) : (
+                    </div>
+                  ) : (
                     <div className={styles.artwork}>
                       <Image
-                        src={src}
-                        alt={duplicate ? "" : (cover?.alt ?? "Selected design work")}
+                        src={cover.src}
+                        alt={duplicate ? "" : cover.alt}
                         fill
                         sizes="(max-width: 600px) 100vw, 760px"
                         quality={95}
                         loading="eager"
                         style={{
-                          objectFit: cover?.fit ?? "contain",
-                          objectPosition: cover?.position ?? "center",
+                          objectFit: cover.fit,
+                          objectPosition: cover.position,
                         }}
                       />
                     </div>
-                    )}
-                  </div>
-                );
-              })}
+                  )}
+                </div>
+              ))}
             </div>
           ))}
         </div>
