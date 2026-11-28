@@ -646,3 +646,13 @@
   }
 }
 
+
+/* UI component overview uses landscape media, unlike the portrait walkthroughs. */
+.page[data-project="youse"] :global(.youse-ui-components .case-split-media) {
+  max-width: none;
+  align-self: center;
+}
+
+.page[data-project="youse"] :global(.youse-ui-components .case-split-copy) {
+  align-self: center;
+}
