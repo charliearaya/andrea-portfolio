@@ -676,7 +676,7 @@
   align-self: center;
 }
 
-/* Compact Banner: one shared grid keeps both rows aligned at the outer edges. */
+/* Compact Banner: three equally sized examples centered across two rows. */
 .page[data-project="sas"] :global(.compact-banner-gallery) {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -691,6 +691,8 @@
 
     &:first-child {
       grid-column: 1 / -1;
+      width: calc((100% - 1rem) / 2);
+      justify-self: center;
     }
 
     img {
