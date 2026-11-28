@@ -38,7 +38,7 @@ const projectImages: ProjectMarqueeImage[] = [
     treatment: "flow",
   },
   {
-    src: "/images/projects/exparang/cover_02.png",
+    src: "/images/projects/exparang/cover_02.jpg",
     ratio: 1.45,
     background: "#f0ece9",
     inset: "0",
