@@ -14,9 +14,15 @@ const projectDescriptions: Record<string, string> = {
 };
 
 export function Projects({ current }: Readonly<{ current?: string }>) {
-  const allProjects = getPosts().sort(
-    (a, b) => new Date(b.metadata.publishedAt).getTime() - new Date(a.metadata.publishedAt).getTime(),
-  );
+  const allProjects = getPosts().sort((a, b) => {
+    const featuredOrder = ["sas", "flow"];
+    const rank = (slug: string) => {
+      const index = featuredOrder.indexOf(slug);
+      return index === -1 ? featuredOrder.length : index;
+    };
+    return rank(a.slug) - rank(b.slug) ||
+      new Date(b.metadata.publishedAt).getTime() - new Date(a.metadata.publishedAt).getTime();
+  });
   const currentIndex = allProjects.findIndex((post) => post.slug === current);
   const displayedProjects = current
     ? Array.from({ length: Math.min(2, Math.max(0, allProjects.length - 1)) }, (_, index) =>
