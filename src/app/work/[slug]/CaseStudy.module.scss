@@ -656,3 +656,13 @@
 .page[data-project="youse"] :global(.youse-ui-components .case-split-copy) {
   align-self: center;
 }
+
+/* Keep landscape wireframes at full column width and center the split. */
+.page[data-project="youse"] :global(.youse-wireframes .case-split-media) {
+  max-width: none;
+  align-self: center;
+}
+
+.page[data-project="youse"] :global(.youse-wireframes .case-split-copy) {
+  align-self: center;
+}
