@@ -1,16 +1,17 @@
 .gallery {
-  width: 100cqw;
+  width: 100%;
   min-width: 0;
   position: relative;
-  left: 50%;
-  transform: translateX(-50%);
   --slide-height: clamp(260px, 36vw, 440px);
   --slide-gap: clamp(16px, 2vw, 24px);
 }
 
 .viewport {
   overflow: hidden;
-  width: 100%;
+  width: 100cqw;
+  position: relative;
+  left: 50%;
+  transform: translateX(-50%);
 
   touch-action: pan-y;
 }
@@ -48,8 +49,10 @@
   display: flex;
   justify-content: flex-end;
   gap: 0.5rem;
-  flex-wrap: wrap;
-  margin: 0.75rem clamp(1rem, 3vw, 2rem) 0;
+  flex-wrap: nowrap;
+  margin: 0.75rem 0 0;
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .control {
