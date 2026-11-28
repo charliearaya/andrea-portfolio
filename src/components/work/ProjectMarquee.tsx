@@ -17,7 +17,7 @@ type Cover = {
 };
 
 const covers: Record<string, Cover> = {
-  "/images/projects/sas/cover_01.webp": {
+  "/images/projects/sas/cover_01.png": {
     ratio: 1.30,
     background: "#e9edf8",
     inset: "0",
@@ -34,7 +34,7 @@ const covers: Record<string, Cover> = {
     alt: "Flow AI design assistant mobile interface",
     treatment: "flow",
   },
-  "/images/projects/youse/cover_01.webp": {
+  "/images/projects/youse/cover_01.png": {
     ratio: 0.9,
     background: "#eeddd5",
     inset: "0",
@@ -42,7 +42,7 @@ const covers: Record<string, Cover> = {
     position: "74% center",
     alt: "Youse mobile experience",
   },
-  "/images/projects/exparang/cover_02.webp": {
+  "/images/projects/exparang/cover_02.png": {
     ratio: 1.45,
     background: "#f0ece9",
     inset: "0",
@@ -58,7 +58,7 @@ const covers: Record<string, Cover> = {
     position: "center",
     alt: "SAS EuroBonus checkout on mobile",
   },
-  "/images/projects/float/cover_03.webp": {
+  "/images/projects/float/cover_03.png": {
     ratio: 1.48,
     background: "#e7dfee",
     inset: "8%",
@@ -66,7 +66,7 @@ const covers: Record<string, Cover> = {
     position: "center",
     alt: "Float funding platform",
   },
-  "/images/projects/sas/image_06.webp": {
+  "/images/projects/sas/image_06.png": {
     ratio: 1.68,
     background: "#e8edf3",
     inset: "5%",
@@ -75,7 +75,7 @@ const covers: Record<string, Cover> = {
     alt: "SAS Travel Extras experience",
     treatment: "travel",
   },
-  "/images/projects/mcm/cover_01.webp": {
+  "/images/projects/mcm/cover_01.png": {
     ratio: 1.38,
     background: "#e7e5e0",
     inset: "0",
@@ -83,7 +83,7 @@ const covers: Record<string, Cover> = {
     position: "65% center",
     alt: "Monitor Capital Markets website",
   },
-  "/images/projects/sas/image_04.webp": {
+  "/images/projects/sas/image_04.png": {
     ratio: 1.05,
     background: "#e0e3e8",
     inset: "0",

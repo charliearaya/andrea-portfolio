@@ -102,7 +102,7 @@ export default function About() {
         <div className={styles.overview}>
           <div className={styles.portrait}>
             <Image
-              src="/images/avatar_02.webp"
+              src="/images/avatar_02.png"
               alt="Andrea Schulz"
               fill
               sizes="(max-width: 720px) 100vw, 360px"

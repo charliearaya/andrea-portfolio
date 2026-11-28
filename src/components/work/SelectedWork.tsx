@@ -7,7 +7,7 @@ const featuredProjects = ["sas", "flow", "float", "exparang"];
 
 const featuredDetails: Record<string, { image: string; category: string; title: string }> = {
   sas: {
-    image: "/images/projects/sas/cover_01.webp",
+    image: "/images/projects/sas/cover_01.png",
     category: "UI design · Design systems",
     title: "SAS — Scandinavian Airlines",
   },
@@ -17,12 +17,12 @@ const featuredDetails: Record<string, { image: string; category: string; title: 
     title: "Flow — Designing for AI confidence",
   },
   float: {
-    image: "/images/projects/float/cover_01.webp",
+    image: "/images/projects/float/cover_01.png",
     category: "Product design",
     title: "Float — Funding platform",
   },
   exparang: {
-    image: "/images/projects/exparang/cover_02.webp",
+    image: "/images/projects/exparang/cover_02.png",
     category: "Product design",
     title: "Exparang — Talent matching platform",
   },
