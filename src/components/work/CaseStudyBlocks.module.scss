@@ -269,3 +269,19 @@
 :global([data-project]) .copy > :last-child {
   margin-bottom: 0;
 }
+
+/* Plain gallery: preserve the grid without adding a frame around each artwork. */
+.gallery.plainGallery .figure {
+  aspect-ratio: auto;
+  display: block;
+  padding: 0;
+  background: transparent;
+  border-radius: 0;
+  overflow: visible;
+
+  img {
+    width: 100%;
+    height: auto;
+    border-radius: 0;
+  }
+}

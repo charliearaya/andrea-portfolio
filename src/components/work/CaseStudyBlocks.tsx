@@ -131,8 +131,18 @@ export function CaseVisual({ children }: { children: ReactNode }) {
   return <div className="case-split-media">{children}</div>;
 }
 
-export function CaseGallery({ children }: { children: ReactNode }) {
-  return <div className={styles.gallery}>{children}</div>;
+export function CaseGallery({
+  children,
+  plain = false,
+}: {
+  children: ReactNode;
+  plain?: boolean;
+}) {
+  return (
+    <div className={plain ? `${styles.gallery} ${styles.plainGallery}` : styles.gallery}>
+      {children}
+    </div>
+  );
 }
 
 export function CaseWide({ children }: { children: ReactNode }) {
