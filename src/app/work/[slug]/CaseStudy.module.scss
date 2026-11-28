@@ -666,3 +666,12 @@
 .page[data-project="youse"] :global(.youse-wireframes .case-split-copy) {
   align-self: center;
 }
+
+/* Netigate marketing material: white chapter with a centered supporting visual. */
+.page[data-project="netigate"] :global(.case-chapter[aria-label="Marketing Material"])::before {
+  display: none;
+}
+
+.page[data-project="netigate"] :global(.case-chapter[aria-label="Marketing Material"] .case-split-media) {
+  align-self: center;
+}
