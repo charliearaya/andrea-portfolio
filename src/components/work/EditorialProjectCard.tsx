@@ -11,6 +11,7 @@ type EditorialProjectCardProps = {
   image?: string;
   period?: string;
   priority?: boolean;
+  showArrow?: boolean;
 };
 
 export function EditorialProjectCard({
@@ -21,6 +22,7 @@ export function EditorialProjectCard({
   image,
   period,
   priority = false,
+  showArrow = false,
 }: EditorialProjectCardProps) {
   return (
     <article className={styles.project}>
@@ -38,7 +40,7 @@ export function EditorialProjectCard({
         )}
         <div className={styles.meta}>
           <span>{title}{period ? ` · ${period}` : ""}</span>
-          <HiArrowUpRight aria-hidden="true" />
+          {showArrow && <HiArrowUpRight aria-hidden="true" />}
         </div>
         <h2>{headline}</h2>
         {category && <p>{category}</p>}

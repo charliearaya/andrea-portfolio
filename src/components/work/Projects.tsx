@@ -27,6 +27,7 @@ export function Projects({ current }: Readonly<{ current?: string }>) {
           image={post.metadata.images[0]}
           period={post.metadata.projectDetails?.timeline || post.metadata.publishedAt}
           priority={index === 0}
+          showArrow={Boolean(current)}
         />
       ))}
     </div>
