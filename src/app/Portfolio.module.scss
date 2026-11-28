@@ -141,6 +141,12 @@
 
 .marqueeSection {
   scroll-margin-top: 6rem;
+  min-width: 0;
+}
+
+/* Clip only at the page viewport, not at the centered content column. */
+:global(html):has(.homePage) {
+  overflow-x: clip;
 }
 
 .galleryLink {
