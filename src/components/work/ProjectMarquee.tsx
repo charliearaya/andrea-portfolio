@@ -34,7 +34,7 @@ const covers: Record<string, Cover> = {
     alt: "Flow AI design assistant mobile interface",
     treatment: "flow",
   },
-  "/images/projects/youse/cover_01.png": {
+  "/images/projects/youse/cover_01_new.png": {
     ratio: 0.9,
     background: "#eeddd5",
     inset: "0",
