@@ -144,8 +144,9 @@
   min-width: 0;
 }
 
-/* Clip only at the page viewport, not at the centered content column. */
+/* Use the actual root content width, excluding the vertical scrollbar. */
 :global(html):has(.homePage) {
+  container-type: inline-size;
   overflow-x: clip;
 }
 

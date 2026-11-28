@@ -1,6 +1,5 @@
 .gallery {
-  width: 100vw;
-  width: 100dvw;
+  width: 100cqw;
   min-width: 0;
   position: relative;
   left: 50%;
@@ -49,6 +48,7 @@
   display: flex;
   justify-content: flex-end;
   gap: 0.5rem;
+  flex-wrap: wrap;
   margin: 0.75rem clamp(1rem, 3vw, 2rem) 0;
 }
 
@@ -58,6 +58,7 @@
   justify-content: center;
   width: 36px;
   height: 36px;
+  flex-shrink: 0;
   padding: 0;
   border: 1px solid var(--neutral-border-medium);
   border-radius: 50%;
