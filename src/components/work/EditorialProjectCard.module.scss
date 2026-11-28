@@ -92,3 +92,10 @@ a.link:visited {
     max-width: 480px;
   }
 }
+
+/* Keep overview copy beneath the headline, rather than in a second column. */
+a.link p.description {
+  font-size: 1rem;
+  line-height: 1.6;
+  max-width: 65ch;
+}
