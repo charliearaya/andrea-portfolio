@@ -672,6 +672,10 @@
   display: none;
 }
 
+.page[data-project="netigate"] :global(.case-chapter[aria-label="Marketing Material"] .case-split) {
+  align-items: center;
+}
+
 .page[data-project="netigate"] :global(.case-chapter[aria-label="Marketing Material"] .case-split-media) {
   align-self: center;
   justify-self: center;
