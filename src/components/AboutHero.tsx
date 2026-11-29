@@ -1,75 +1,46 @@
-import {
-  Badge,
-  Column,
-  Flex,
-  Heading,
-  Media,
-  Row,
-  Text,
-} from "@once-ui-system/core";
-import React from "react";
+import Image from "next/image";
+import { PortfolioButton } from "./PortfolioButton";
+import { SectionLabel } from "./PortfolioDetails";
+import styles from "./AboutHero.module.scss";
 
-export const AboutHero: React.FC<{}> = () => {
+export function AboutHero() {
   return (
-    <Flex direction="column" fillWidth center marginBottom="l">
-      <Heading variant="display-strong-m" paddingBottom="8">
-        About me
-      </Heading>
-      <Text
-        variant="body-default-xl"
-        onBackground="neutral-weak"
-        paddingBottom="64"
-        align="center"
-        wrap="balance"
-      >
-        Product designer with 5+ years of experience turning complex product challenges into effective, scalable solutions.
-      </Text>
-
-      <Column maxWidth={50}>
-        <Row fillWidth s={{ direction: "column" }} className="g-xl">
-          <Flex center>
-            <Media
-              src="/images/avatar_02.webp"
-              objectFit="contain"
-              sizes="(max-width: 768px) 100vw, 408px"
-              radius="xl"
-              width={25}
-            />
-          </Flex>
-          <Flex
-            direction="column"
-            gap="16"
-            vertical="center"
-            s={{ direction: "column", horizontal: "center" }}
-          >
-            <Text
-              variant="body-default-m"
-              onBackground="neutral-weak"
-              paddingBottom="16"
-            >
-              I design clear, structured digital products by working closely
-              with product and engineering teams to solve complex problems and
-              make informed trade-offs.
-              <br />
-              <br />
-              I’m used to collaborating across disciplines, aligning
-              stakeholders, navigating constraints, and helping teams move
-              forward with confidence.
-            </Text>
-            <Badge
-              id="badge-about-hero"
-              title="More about me"
-              arrow
-              href="/about"
-              effect={false}
-              borderWidth={2}
-              border="brand-alpha-strong"
-            />
-          </Flex>
-        </Row>
-      </Column>
-    </Flex>
+    <section className={styles.section} aria-labelledby="about-heading">
+      <div className={styles.portrait}>
+        <Image
+          src="/images/avatar_03.jpg"
+          alt="Andrea Schulz"
+          fill
+          // The landscape source scales to cover the height of the portrait frame.
+          sizes="(max-width: 440px) calc(100vw * 1.875), 825px"
+          quality={95}
+        />
+      </div>
+      <div className={styles.copy}>
+        <SectionLabel>About</SectionLabel>
+        <h2 id="about-heading">Hi, I’m Andrea.</h2>
+        <p className={styles.lead}>
+          A Product Designer with 6 years of experience and a background in visual design.
+        </p>
+        <p>
+          I enjoy making experiences feel clearer, more intuitive and thoughtfully considered,
+          helping people navigate with confidence and make informed decisions.
+        </p>
+        <p>
+          That philosophy extends to how I work with others. I value shared understanding, open
+          collaboration and finding the right balance between user needs, business goals and
+          technical possibilities.
+        </p>
+        <p>
+          Curious about how design continues to evolve, I actively explore how AI can enrich my
+          design process, while keeping critical thinking and human judgment at its core.
+        </p>
+        <PortfolioButton href="/about" variant="tertiary">
+          More about me
+        </PortfolioButton>
+      </div>
+    </section>
   );
-};
+}
 
 export default AboutHero;

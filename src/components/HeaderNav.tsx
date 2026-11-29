@@ -1,73 +1,75 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
+import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Line, Row, ToggleButton } from "@once-ui-system/core";
-
-import { routes, display, about, work, home } from "@/resources";
-import { ThemeToggle } from "./ThemeToggle";
+import { person, routes } from "@/resources";
 import styles from "./Header.module.scss";
 
 export const HeaderNav = () => {
   const pathname = usePathname() ?? "";
+  const [menuOpen, setMenuOpen] = useState(false);
+  const menuButton = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    setMenuOpen(false);
+  }, [pathname]);
+
+  const workActive = pathname === "/work" || pathname.startsWith("/work/");
+  const aboutActive = pathname === "/about";
 
   return (
-    <Row gap="s" vertical="center" textVariant="body-default-s" suppressHydrationWarning>
-      {routes["/"] && (
-        <ToggleButton size="l" prefixIcon="home" href="/" label={home.label} selected={pathname === "/"} />
-      )}
-      <Line background="neutral-alpha-medium" vert maxHeight="24" />
-      {routes["/about"] && (
-        <>
-          <Row s={{ hide: true }}>
-            <ToggleButton
-              size="l"
-              prefixIcon="person"
-              href="/about"
-              label={about.label}
-              className={styles["custom-toggle-button"]}
-              selected={pathname === "/about"}
-            />
-          </Row>
-          <Row hide s={{ hide: false }}>
-            <ToggleButton
-              size="l"
-              prefixIcon="person"
-              href="/about"
-              className={styles["custom-toggle-button"]}
-              selected={pathname === "/about"}
-            />
-          </Row>
-        </>
-      )}
-      {routes["/work"] && (
-        <>
-          <Row s={{ hide: true }}>
-            <ToggleButton
-              size="l"
-              prefixIcon="grid"
-              href="/work"
-              label={work.label}
-              className={styles["custom-toggle-button"]}
-              selected={pathname.startsWith("/work")}
-            />
-          </Row>
-          <Row hide s={{ hide: false }}>
-            <ToggleButton
-              size="l"
-              prefixIcon="grid"
-              href="/work"
-              className={styles["custom-toggle-button"]}
-              selected={pathname.startsWith("/work")}
-            />
-          </Row>
-        </>
-      )}
-      {display.themeSwitcher && (
-        <>
-          <Line background="neutral-alpha-medium" vert maxHeight="24" />
-          <ThemeToggle />
-        </>
-      )}
-    </Row>
+    <nav
+      className={styles.nav}
+      aria-label="Main navigation"
+      onKeyDown={(event) => {
+        if (event.key === "Escape" && menuOpen) {
+          setMenuOpen(false);
+          menuButton.current?.focus();
+        }
+      }}
+    >
+      <Link onClick={() => setMenuOpen(false)} href="/" className={styles.name} aria-current={pathname === "/" ? "page" : undefined}>
+        <span className={styles.avatar}>
+          <Image src={person.avatar} alt="" width={96} height={96} quality={95} loading="eager" />
+        </span>
+        <span className={styles.identity}>
+          <span>{person.name}</span>
+          <span className={styles.location}>Stockholm, Sweden</span>
+        </span>
+      </Link>
+      <button
+        ref={menuButton}
+        type="button"
+        className={styles.menuButton}
+        aria-label={menuOpen ? "Close menu" : "Open menu"}
+        aria-expanded={menuOpen}
+        aria-controls="header-links"
+        onClick={() => setMenuOpen((open) => !open)}
+      >
+        <span aria-hidden="true" />
+        <span aria-hidden="true" />
+      </button>
+      <div
+        id="header-links"
+        className={styles.links}
+        data-open={menuOpen}
+      >
+        {routes["/work"] && (
+          <Link onClick={() => setMenuOpen(false)} href="/work" aria-current={workActive ? "page" : undefined}>
+            Projects
+          </Link>
+        )}
+        {routes["/about"] && (
+          <Link onClick={() => setMenuOpen(false)} href="/about" aria-current={aboutActive ? "page" : undefined}>
+            About me
+          </Link>
+        )}
+        <Link onClick={() => setMenuOpen(false)} href="/contact" aria-current={pathname === "/contact" ? "page" : undefined}>
+          Contact
+        </Link>
+      </div>
+    </nav>
   );
 };

@@ -1,0 +1,194 @@
+.page {
+  width: 100%;
+  max-width: 1120px;
+  min-width: 0;
+  margin-inline: auto;
+  padding-inline: clamp(0px, 2vw, 24px);
+}
+
+.homePage {
+  --section-space: 12rem;
+  --label-space: 0.75rem;
+  --heading-space: 2.5rem;
+  --button-space: 2rem;
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--section-space);
+  padding-bottom: var(--section-space);
+}
+
+@media (max-width: 720px) {
+  .homePage {
+    --section-space: 6.25rem;
+    --heading-space: 1.5rem;
+    --button-space: 1.5rem;
+  }
+}
+
+.hero {
+  padding-block: clamp(3.5rem, 9vw, 8rem) clamp(3rem, 7vw, 6rem);
+
+  h1 {
+    max-width: 15ch;
+    font-size: var(--portfolio-h1-size);
+    line-height: var(--portfolio-h1-leading);
+    letter-spacing: var(--portfolio-h1-tracking);
+    font-weight: var(--portfolio-heading-weight);
+    margin: 1.25rem 0;
+    text-wrap: balance;
+  }
+}
+
+.kicker {
+  font-size: 0.875rem;
+  color: var(--neutral-on-background-weak);
+  margin: 0;
+}
+
+.lead {
+  max-width: 43ch;
+  font-size: clamp(1.125rem, 2.2vw, 1.375rem);
+  line-height: 1.55;
+  color: var(--portfolio-secondary-text);
+  margin: 1.5rem 0 0;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+}
+
+.section {
+  padding-block: 1rem clamp(3.5rem, 8vw, 7rem);
+  scroll-margin-top: 6rem;
+}
+
+.sectionHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1.75rem;
+
+  h2 {
+    margin: 0;
+    font-size: clamp(1.75rem, 3.5vw, 2.75rem);
+    font-weight: 600;
+    letter-spacing: -0.045em;
+  }
+}
+
+.contact {
+  padding-block: clamp(3rem, 7vw, 6rem);
+  border-top: 1px solid var(--neutral-border-medium);
+
+  h2 {
+    font-size: clamp(2.5rem, 6vw, 4.75rem);
+    font-weight: 600;
+    letter-spacing: -0.055em;
+    margin: 0.75rem 0;
+  }
+
+  > p:not(.kicker) {
+    color: var(--neutral-on-background-weak);
+    line-height: 1.6;
+  }
+}
+
+.homeHero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding-block: clamp(4rem, 10vw, 8rem) 0;
+
+  h1 {
+    max-width: 19ch;
+    font-size: var(--portfolio-display-size);
+    line-height: var(--portfolio-display-leading);
+    letter-spacing: var(--portfolio-display-tracking);
+    font-weight: var(--portfolio-heading-weight);
+    margin: 0;
+  }
+
+  .lead {
+    max-width: 54ch;
+    margin-top: 1.5rem;
+    font-size: clamp(1rem, 1.8vw, 1.1875rem);
+  }
+
+  .actions {
+    justify-content: center;
+    margin-top: var(--button-space, 2rem);
+  }
+}
+
+.workHero {
+  padding-block: clamp(2rem, 4vw, 3.5rem) clamp(2.5rem, 5vw, 4rem);
+
+  h1 {
+    font-size: var(--portfolio-h1-size);
+    line-height: var(--portfolio-h1-leading);
+    letter-spacing: var(--portfolio-h1-tracking);
+    font-weight: var(--portfolio-heading-weight);
+  }
+}
+
+.marqueeSection {
+  scroll-margin-top: 6rem;
+  min-width: 0;
+}
+
+/* Use the actual root content width, excluding the vertical scrollbar. */
+:global(html):has(.homePage) {
+  container-type: inline-size;
+  overflow-x: clip;
+}
+
+.galleryLink {
+  display: flex;
+  justify-content: center;
+  margin-top: 0.5rem;
+}
+
+.featuredSection {
+  padding-block: clamp(1rem, 3vw, 2rem) clamp(4rem, 9vw, 8rem);
+  scroll-margin-top: 6rem;
+
+  .galleryLink {
+    margin-top: 2.5rem;
+  }
+}
+
+.featuredHeader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1rem;
+  margin-bottom: clamp(2.5rem, 6vw, 5rem);
+
+  h2 {
+    max-width: 23ch;
+    margin: 0;
+    font-size: clamp(2rem, 5.5vw, 4rem);
+    font-weight: 600;
+    line-height: 1.06;
+    letter-spacing: -0.055em;
+    text-wrap: balance;
+  }
+}
+
+.sectionPill {
+  margin: 0;
+  padding: 0.45rem 1rem;
+  border-radius: 999px;
+  background: var(--neutral-alpha-weak);
+  font-size: 0.875rem;
+  font-weight: 500;
+}

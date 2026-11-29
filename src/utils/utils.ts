@@ -6,6 +6,10 @@ import type { ProjectDetails } from "@/components/work/ProjectSummary";
 type Metadata = {
   title: string;
   subtitle?: string;
+  projectName?: string;
+  clientName?: string;
+  introHeadline?: string;
+  intro?: string[];
   publishedAt: string;
   summary: string;
   description: string;
@@ -38,6 +42,10 @@ function readMDXFile(filePath: string) {
   const metadata: Metadata = {
     title: data.title || "",
     subtitle: data.subtitle || "",
+    projectName: data.projectName,
+    clientName: data.clientName,
+    introHeadline: data.introHeadline,
+    intro: data.intro,
     publishedAt: data.publishedAt,
     summary: data.summary || "",
     description: data.description || "",
@@ -66,13 +74,7 @@ function getMDXData(dir: string) {
   });
 }
 
-export function getPosts(customPath = ["", "", "", ""]) {
-  const postsDir = path.join(process.cwd(), ...customPath);
-  const posts = getMDXData(postsDir);
-  // Temporary production-only exclusion while the Flow case study is being revised.
-  // Remove this exclusion when portfolio-v2 is released.
-  if (postsDir === path.join(process.cwd(), "src", "app", "work", "projects")) {
-    return posts.filter((post) => post.slug !== "flow");
-  }
-  return posts;
+export function getPosts() {
+  const postsDir = path.join(process.cwd(), "src", "app", "work", "projects");
+  return getMDXData(postsDir);
 }

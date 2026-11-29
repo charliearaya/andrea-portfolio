@@ -1,0 +1,156 @@
+.gallery {
+  width: 100%;
+  min-width: 0;
+  position: relative;
+  --slide-height: clamp(260px, 36vw, 440px);
+  --slide-gap: clamp(16px, 2vw, 24px);
+}
+
+.viewport {
+  overflow: hidden;
+  width: 100cqw;
+  position: relative;
+  left: 50%;
+  transform: translateX(-50%);
+
+  touch-action: pan-y;
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+
+.sequence {
+  display: flex;
+  flex-shrink: 0;
+  gap: var(--slide-gap);
+  padding-right: var(--slide-gap);
+}
+
+.slide {
+  position: relative;
+  flex-shrink: 0;
+  height: var(--slide-height);
+  width: calc(var(--slide-height) * var(--cover-ratio, 1.6));
+  border-radius: 1rem;
+  overflow: hidden;
+  background: var(--cover-background, #efefef);
+}
+
+.artwork {
+  position: absolute;
+  inset: var(--cover-inset, 0);
+  overflow: hidden;
+}
+
+.controls {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  flex-wrap: nowrap;
+  margin: 0.75rem 0 0;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.control {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  padding: 0;
+  border: 1px solid var(--neutral-border-medium);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--neutral-on-background-strong);
+  cursor: pointer;
+
+  svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  &:hover:not(:disabled) {
+    background: var(--neutral-alpha-weak);
+  }
+
+  &:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+
+  &:disabled {
+    opacity: 0.4;
+    cursor: default;
+  }
+}
+
+@media (max-width: 600px) {
+  .gallery {
+    --slide-height: clamp(220px, 65vw, 340px);
+    --slide-gap: 12px;
+  }
+}
+
+.composition {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.crop {
+  position: absolute;
+  overflow: hidden;
+
+  img {
+    position: absolute;
+    max-width: none;
+    height: auto;
+    display: block;
+  }
+}
+
+.travel {
+  background: #dce7f5;
+  color: #142fa4;
+
+  .crop {
+    left: 12%;
+    top: 23%;
+    width: 116%;
+    aspect-ratio: 733 / 464;
+    border-radius: 12px;
+    transform: rotate(-5deg);
+    box-shadow: 0 12px 36px #243d6b26;
+
+    img {
+      width: 133.7%;
+      left: -9.14%;
+      top: -6.9%;
+    }
+  }
+}
+
+.flow {
+  color: #111110;
+  background: #e7edcc;
+
+  .crop {
+    width: 52%;
+    aspect-ratio: 290 / 602;
+    left: 24%;
+    bottom: 6%;
+    border-radius: 13% / 6%;
+    box-shadow: 0 14px 24px #33440040;
+
+    img {
+      width: 529.66%;
+      left: -406.9%;
+      top: -14.12%;
+    }
+  }
+}

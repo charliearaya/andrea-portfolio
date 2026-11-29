@@ -1,0 +1,58 @@
+.section {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  align-items: center;
+  gap: clamp(2rem, 7vw, 6rem);
+}
+
+.portrait {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 0.75rem;
+
+  img {
+    object-fit: cover;
+    object-position: 35% center;
+  }
+}
+
+.copy {
+  h2 {
+    font-size: var(--portfolio-h1-size);
+    line-height: var(--portfolio-h1-leading);
+    letter-spacing: var(--portfolio-h1-tracking);
+    font-weight: var(--portfolio-heading-weight);
+    margin: var(--label-space, 0.75rem) 0 var(--heading-space, 2.5rem);
+  }
+
+  p {
+    font-size: 1rem;
+    line-height: 1.7;
+    color: var(--portfolio-secondary-text);
+    margin: 0 0 1rem;
+  }
+
+  > a {
+    margin-top: calc(var(--button-space, 2rem) - 1rem);
+  }
+
+  .label {
+    font-size: 0.875rem;
+  }
+
+  .lead {
+    font-size: 1.25rem;
+    color: var(--neutral-on-background-strong);
+  }
+}
+
+@media (max-width: 720px) {
+  .section {
+    grid-template-columns: 1fr;
+  }
+
+  .portrait {
+    max-width: 440px;
+  }
+}

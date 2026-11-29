@@ -1,32 +1,36 @@
 import { MDXRemote, MDXRemoteProps } from "next-mdx-remote/rsc";
 import React, { ReactNode } from "react";
+import { CaseCarousel } from "./work/CaseCarousel";
+import { FlowResearchSummary, FlowResearchCarousel, FlowDevelopCarousel } from "./work/FlowResearch";
 import { slugify as transliterate } from "transliteration";
+import {
+  CaseFigure,
+  CaseSplit,
+  CaseCopy,
+  CaseVisual,
+  CaseGallery,
+  CaseWide,
+  CaseStory,
+  EditorialSection,
+  Evidence,
+  Feature,
+  FeatureBand,
+  Insight,
+  InsightGrid,
+  KeyInsight,
+} from "./work/CaseStudyBlocks";
 
 import {
   Heading,
-  HeadingLink,
-  Text,
   InlineCode,
   CodeBlock,
-  TextProps,
   MediaProps,
-  Accordion,
-  AccordionGroup,
-  Table,
-  Feedback,
-  Button,
-  Card,
   Grid,
   Row,
   Column,
-  Icon,
   Media,
   SmartLink,
-  List,
-  ListItem,
   Line,
-  Carousel,
-  Badge,
 } from "@once-ui-system/core";
 
 type CustomLinkProps = React.AnchorHTMLAttributes<HTMLAnchorElement> & {
@@ -91,12 +95,12 @@ function createHeading(as: "h1" | "h2" | "h3" | "h4" | "h5" | "h6") {
   const CustomHeading = ({
     children,
     ...props
-  }: Omit<React.ComponentProps<typeof HeadingLink>, "as" | "id">) => {
+  }: Omit<React.ComponentProps<typeof Heading>, "as" | "id">) => {
     const slug = slugify(children as string);
     return (
-      <HeadingLink marginTop="24" marginBottom="12" as={as} id={slug} {...props}>
+      <Heading marginTop="24" marginBottom="12" as={as} id={slug} {...props}>
         {children}
-      </HeadingLink>
+      </Heading>
     );
   };
 
@@ -105,18 +109,8 @@ function createHeading(as: "h1" | "h2" | "h3" | "h4" | "h5" | "h6") {
   return CustomHeading;
 }
 
-function createParagraph({ children }: TextProps) {
-  return (
-    <Text
-      style={{ lineHeight: "175%" }}
-      variant="body-default-m"
-      onBackground="neutral-medium"
-      marginTop="8"
-      marginBottom="12"
-    >
-      {children}
-    </Text>
-  );
+function createParagraph(props: React.ComponentProps<"p">) {
+  return <p {...props} />;
 }
 
 function createInlineCode({ children }: { children: ReactNode }) {
@@ -152,16 +146,16 @@ function createCodeBlock(props: any) {
   return <pre {...props} />;
 }
 
-function createList(as: "ul" | "ol") {
-  return ({ children }: { children: ReactNode }) => <List as={as} role="list">{children}</List>;
+function UnorderedList(props: React.ComponentProps<"ul">) {
+  return <ul {...props} />;
 }
 
-function createListItem({ children }: { children: ReactNode }) {
-  return (
-    <ListItem role="listitem" marginTop="4" marginBottom="8" style={{ lineHeight: "175%" }}>
-      {children}
-    </ListItem>
-  );
+function OrderedList(props: React.ComponentProps<"ol">) {
+  return <ol {...props} />;
+}
+
+function createListItem(props: React.ComponentProps<"li">) {
+  return <li {...props} />;
 }
 
 function createHR() {
@@ -173,6 +167,23 @@ function createHR() {
 }
 
 const components = {
+  FlowResearchSummary,
+  FlowResearchCarousel,
+  FlowDevelopCarousel,
+  CaseFigure,
+  CaseSplit,
+  CaseCopy,
+  CaseVisual,
+  CaseGallery,
+  CaseWide,
+  CaseStory,
+  EditorialSection,
+  Evidence,
+  Feature,
+  FeatureBand,
+  Insight,
+  InsightGrid,
+  KeyInsight,
   p: createParagraph as any,
   h1: createHeading("h1") as any,
   h2: createHeading("h2") as any,
@@ -184,30 +195,14 @@ const components = {
   a: CustomLink as any,
   code: createInlineCode as any,
   pre: createCodeBlock as any,
-  ol: createList("ol") as any,
-  ul: createList("ul") as any,
+  ol: OrderedList as any,
+  ul: UnorderedList as any,
   li: createListItem as any,
   hr: createHR as any,
-  Heading,
-  Text,
-  CodeBlock,
-  InlineCode,
-  Accordion,
-  AccordionGroup,
-  Table,
-  Feedback,
-  Button,
-  Card,
   Grid,
-  Row,
   Column,
-  Icon,
   Media,
-  SmartLink,
-  Carousel,
-  Badge,
-  List,
-  ListItem
+  Carousel: CaseCarousel,
 };
 
 type CustomMDXProps = MDXRemoteProps & {

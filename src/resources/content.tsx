@@ -1,4 +1,4 @@
-import { About, Blog, Home, Newsletter, Person, Social, Work } from "@/types";
+import { About, Home, Person, Social, Work } from "@/types";
 import { Line, Row, Text } from "@once-ui-system/core";
 
 const person: Person = {
@@ -6,20 +6,13 @@ const person: Person = {
   lastName: "Schulz",
   name: `Andrea Schulz`,
   role: "Product Designer",
-  avatar: "/images/avatar_01.webp",
+  avatar: "/images/avatar_01.jpg",
   email: "andrea.isabelle.schulz@gmail.com",
   location: "Stockholm",
-  languages: ["German · C2", "English · C1", "Swedish · B1"],
-};
-
-const newsletter: Newsletter = {
-  display: true,
-  title: <>Want to build something great together?</>,
-  description: <>I'm open to new opportunities and happy to connect!</>,
+  languages: ["German · Native", "English · C1", "Swedish · B2"],
 };
 
 const social: Social = [
-  // Import new icons in /once-ui/icons.ts
   {
     name: "LinkedIn",
     icon: "linkedin",
@@ -85,11 +78,16 @@ const about: About = {
     title: "Introduction",
     description: (
       <>
-        I’m a Product Designer with a strong foundation in visual design, UX, and brand thinking. I’ve worked across large organisations and early-stage startups, taking products end to end — from problem framing and user insight to interaction design, UI, and scalable design systems.
+        I’m a Product Designer with a strong foundation in visual design, UX, and brand thinking. I’ve worked across large organisations and early-stage startups, taking products end to end – from problem framing and user insight to interaction design, UI, and scalable design systems.
         <br />
         <br />
         I work independently and in cross-functional teams, and I collaborate closely with product owners, developers, and stakeholders to design solutions that balance user needs, business goals, and technical constraints.
-        {/* In recent years UI design has become my strongest focus and passion. I bring structure, curiosity, analytical thinking, and an entrepreneurial mindset to every project -and I’m ready to support a team of driven, innovative creatives. */}
+        <br />
+        <br />
+        AI has become an integral part of my design practice. I use it to support research, explore
+        ideas, and prototype and iterate more efficiently. I’m particularly interested in how AI can
+        extend our capabilities as designers while keeping critical thinking, design judgment, and
+        human needs at the centre of the process.
       </>
     ),
   },
@@ -110,10 +108,7 @@ const about: About = {
         company: "SAS · Scandinavian Airlines",
         timeframe: "2022 – Feb 2026",
         role: "UI Designer",
-        description: `Designed and evolved user interfaces across SAS digital products, 
-                      focusing on usability, accessibility, and brand consistency. Contributed to 
-                      the design system and collaborated closely with commercial, UX, and 
-                      engineering teams on revenue-critical experiences.`,
+        description: "Shaped digital experiences across the customer journey, balancing usability, accessibility and visual consistency. Contributed to the evolution of the SAS design system and the translation of a new brand identity into digital products.",
         achievements: [],
         images: [],
       },
@@ -140,7 +135,7 @@ const about: About = {
       },
       {
         company: "PotentialPark",
-        timeframe: "2020 - 2020",
+        timeframe: "2020",
         role: "UX/UI Consultant",
         achievements: [],
         images: [],
@@ -164,16 +159,52 @@ const about: About = {
     title: "Education",
     institutions: [
       {
+        name: "UX & Digital Product Design",
+        school: "Berghs School of Communication",
+        timeframe: "2026",
+        description: (
+          <>
+            Berghs School of Communication
+            <br />
+            2026
+          </>
+        ),
+      },
+      {
         name: "UX/UI Design",
-        description: <>IxDF - The Interaction Design Foundation<br />2020 - 2021</>
+        school: "IxDF - The Interaction Design Foundation",
+        timeframe: "2020 – 2021",
+        description: (
+          <>
+            IxDF - The Interaction Design Foundation
+            <br />
+            2020 – 2021
+          </>
+        ),
       },
       {
         name: "Graphic Design B.A.",
-        description: <>Faber-Castell Akademie<br />2017 - 2020</>,
+        school: "Faber-Castell Akademie",
+        timeframe: "2017 – 2020",
+        description: (
+          <>
+            Faber-Castell Akademie
+            <br />
+            2017 – 2020
+          </>
+        ),
       },
       {
         name: "Tourism Management",
-        description: <>IST University of Applied Sciences & IHK Germany<br />2013 - 2015</>,
+        school: "IST University of Applied Sciences & IHK Germany",
+        timeframe: "2013 – 2015",
+        description: (
+          <>
+            IST University of Applied Sciences &amp; IHK Germany
+            <br />
+            2013 – 2015
+          </>
+        ),
       },
     ],
   },
@@ -183,7 +214,7 @@ const about: About = {
     skills: [
       {
         title: "Product Design",
-        description: "End-to-end product design spanning discovery, UX, interaction design, UI, and accessibility — from early exploration to production-ready solutions.",
+        description: "End-to-end product design spanning discovery, UX, interaction design, UI, and accessibility – from early exploration to production-ready solutions.",
       },
       {
         title: "Design Systems & Product UI",
@@ -191,7 +222,12 @@ const about: About = {
       },
       {
         title: "Research & Validation",
-        description: "Using qualitative and quantitative methods — usability testing, A/B testing, and behavioral analytics — to inform decisions and validate outcomes.",
+        description: "Using qualitative and quantitative methods – usability testing, A/B testing, and behavioral analytics – to inform decisions and validate outcomes.",
+      },
+      {
+        title: "AI-Assisted Design",
+        description:
+          "Integrating AI into research, concept exploration, prototyping, and iteration. Exploring connected workflows with tools such as Claude, Perplexity, and Figma, while critically evaluating outputs and retaining creative ownership.",
       },
       {
         title: "Delivery & Collaboration",
@@ -205,23 +241,11 @@ const about: About = {
   },
 };
 
-const blog: Blog = {
-  path: "/blog",
-  label: "Blog",
-  title: "Writing about design and tech...",
-  description: `Read what ${person.name} has been up to recently`,
-  // Create new blog posts by adding a new .mdx file to app/blog/posts
-  // All posts will be listed on the /blog route
-};
-
 const projects: Work = {
   path: "/work",
   label: "Projects",
   title: `Projects`,
   description: `Design projects by ${person.name}`,
-  // Create new project pages by adding a new .mdx file to app/blog/posts
-  // All projects will be listed on the /home and /work routes
 };
 
-
-export { person, social, socialLinks, newsletter, home, about, blog, projects as work };
+export { person, social, socialLinks, home, about, projects as work };
