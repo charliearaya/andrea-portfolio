@@ -32,7 +32,7 @@ export const HeaderNav = () => {
     >
       <Link onClick={() => setMenuOpen(false)} href="/" className={styles.name} aria-current={pathname === "/" ? "page" : undefined}>
         <span className={styles.avatar}>
-          <Image src={person.avatar} alt="" width={96} height={96} quality={95} loading="eager" />
+          <Image src="/images/avatar_01.png" alt="" width={44} height={44} quality={95} loading="eager" />
         </span>
         <span className={styles.identity}>
           <span>{person.name}</span>

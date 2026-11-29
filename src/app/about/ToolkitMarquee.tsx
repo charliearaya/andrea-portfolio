@@ -39,7 +39,7 @@ const supportingTools: Tool[] = [
   { name: "Slack", Icon: FaSlack, color: "#b45cb3" },
 ];
 
-function ToolTile({ tool }: { tool: Tool }) {
+function ToolTile({ tool }: Readonly<{ tool: Tool }>) {
   const { name, Icon, color, logo } = tool;
   return (
     <li className={styles.tile} title={name}>
