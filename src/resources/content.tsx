@@ -78,7 +78,7 @@ const about: About = {
     title: "Introduction",
     description: (
       <>
-        I’m a Product Designer with a strong foundation in visual design, UX, and brand thinking. I’ve worked across large organisations and early-stage startups, taking products end to end — from problem framing and user insight to interaction design, UI, and scalable design systems.
+        I’m a Product Designer with a strong foundation in visual design, UX, and brand thinking. I’ve worked across large organisations and early-stage startups, taking products end to end – from problem framing and user insight to interaction design, UI, and scalable design systems.
         <br />
         <br />
         I work independently and in cross-functional teams, and I collaborate closely with product owners, developers, and stakeholders to design solutions that balance user needs, business goals, and technical constraints.
@@ -214,7 +214,7 @@ const about: About = {
     skills: [
       {
         title: "Product Design",
-        description: "End-to-end product design spanning discovery, UX, interaction design, UI, and accessibility — from early exploration to production-ready solutions.",
+        description: "End-to-end product design spanning discovery, UX, interaction design, UI, and accessibility – from early exploration to production-ready solutions.",
       },
       {
         title: "Design Systems & Product UI",
@@ -222,7 +222,7 @@ const about: About = {
       },
       {
         title: "Research & Validation",
-        description: "Using qualitative and quantitative methods — usability testing, A/B testing, and behavioral analytics — to inform decisions and validate outcomes.",
+        description: "Using qualitative and quantitative methods – usability testing, A/B testing, and behavioral analytics – to inform decisions and validate outcomes.",
       },
       {
         title: "AI-Assisted Design",
