@@ -674,6 +674,9 @@
 
 .page[data-project="netigate"] :global(.case-chapter[aria-label="Marketing Material"] .case-split-media) {
   align-self: center;
+  justify-self: center;
+  width: 80%;
+  max-width: 480px;
 }
 
 /* Compact Banner: three equally wide examples stacked vertically. */
