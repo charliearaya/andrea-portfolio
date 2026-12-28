@@ -144,6 +144,11 @@
   min-width: 0;
 }
 
+/* Bring the first project images into view sooner without tightening later sections. */
+.homePage > .homeHero + .marqueeSection {
+  margin-block-start: calc(clamp(2rem, 4vw, 4rem) - var(--section-space));
+}
+
 /* Use the actual root content width, excluding the vertical scrollbar. */
 :global(html):has(.homePage) {
   container-type: inline-size;
